@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # 1. СЕРВІС БЕКЕНДУ (Node.js/Express)
+  backend:
+    build:
+      context: . # Шукаємо Dockerfile у поточній директорії
+    container_name: backend_app
+    restart: always
+    environment:
+      # Змінні оточення для Express.js (будуть зчитані .env, але тут можна перевизначити)
+      HOST: 0.0.0.0 
+      # Інші змінні DB_HOST, DB_PORT тощо будуть додані через .env
+    ports:
+      - "3000:3000" # Мапування порту: хост:контейнер
+    volumes:
+      # Мапуємо код: дозволяє nodemon бачити зміни на хост-машині
+      - .:/app 
+      # ВАЖЛИВО: Запобігає перезапису node_modules з контейнера на хост
+      - /app/node_modules 
+    command: npm run dev -- --host 0.0.0.0 --port 3000 -c cache # Запускаємо з nodemon для Hot Reloading
+    depends_on:
+      - postgres # Сервіс бекенду запускається після БД
+
+  # 2. СЕРВІС БАЗИ ДАНИХ (PostgreSQL)
+  postgres:
+    image: postgres:14-alpine # Використовуємо легкий образ PostgreSQL
+    container_name: postgres_db
+    restart: always
+    environment:
+      # Змінні, які використовуються для ініціалізації БД Docker-образом
+      POSTGRES_USER: user_bc
+      POSTGRES_PASSWORD: password_bc
+      POSTGRES_DB: inventory_db
+    ports:
+      - "5432:5432" # Відкриваємо порт БД для доступу з хост-машини (наприклад, через PGAdmin)
+    volumes:
+      # Персистентне зберігання даних БД
+      - db_data:/var/lib/postgresql/data
+      # Скрипт ініціалізації: буде виконано при першому запуску
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+
+volumes:
+  db_data: # Визначення Docker Volume для збереження даних
