@@ -18,7 +18,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node main.js",
-    "dev": "nodemon main.js"
+    "dev": "nodemon --inspect=0.0.0.0:9229 main.js"
   },
   "keywords": [],
   "author": "",

@@ -13,12 +13,13 @@ services:
       # Інші змінні DB_HOST, DB_PORT тощо будуть додані через .env
     ports:
       - "3000:3000" # Мапування порту: хост:контейнер
+      - "9229:9229"
     volumes:
       # Мапуємо код: дозволяє nodemon бачити зміни на хост-машині
       - .:/app 
       # ВАЖЛИВО: Запобігає перезапису node_modules з контейнера на хост
       - /app/node_modules 
-    command: npm run dev -- --host 0.0.0.0 --port 3000 -c cache # Запускаємо з nodemon для Hot Reloading
+    command: npm run dev -- --host 0.0.0.0 --port 3000 -c cache
     depends_on:
       - postgres # Сервіс бекенду запускається після БД
 
