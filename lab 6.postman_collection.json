@@ -1,0 +1,121 @@
+{
+	"info": {
+		"_postman_id": "9676467f-f40b-4d89-90ec-13d43e825037",
+		"name": "lab 6",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50463405",
+		"_collection_link": "https://starukh-danil-441231.postman.co/workspace/Daniel's-Workspace~2d494fdd-704f-445d-89aa-53b3a7eac135/collection/50463405-9676467f-f40b-4d89-90ec-13d43e825037?action=share&source=collection_link&creator=50463405"
+	},
+	"item": [
+		{
+			"name": "1. POST Register Device",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "GET /inventory",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "GET /inventory/<ID>",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "PUT /inventory/<ID>",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"inventory_name\": \"Updated Name\", \"description\": \"This item has been updated via PUT request.\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{host}}/inventory/{{inventory_id}}",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"inventory",
+						"{{inventory_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /inventory/<ID>/photo",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "PUT /inventory/<ID>/photo",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "POST /search",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "host",
+			"value": ""
+		},
+		{
+			"key": "inventory_id",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
